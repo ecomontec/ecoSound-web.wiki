@@ -1,1 +1,1 @@
-Welcome to the ecoSound-web wiki!
+Welcome to the ecoSound-web wiki! You will find information for developers and end-users in the menu on the right.
