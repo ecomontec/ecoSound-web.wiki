@@ -45,6 +45,9 @@ Administrators and project managers can upload recordings ("Upload files" button
 
 The meta-recording or recording is inserted into the database (for recordings, the MP3 preview and PNG spectrogram are created then) after clicking the "Save" button. Recordings will appear in the corresponding collection after some processing time elapsed.
 
+When the recording is a reference audio for a particular species, project administrators can upload the sound file to the respective reference collection or call library (e.g., Primata, Anura, Chiroptera) as for soundscape recordings. If you want to submit a reference call, please contact the administrator of the collection (Anura & Chiroptera: kdarras(at)gwdg.de; Primata: mmarkolf(at)chancesfornature.org).
+In a second step, the uploaded recording should be tagged to clearly assign the reference sound to a species within the spectrogram (see “Tags (Annotations)”) below. This two-step procedure allows the annotation of reference calls in focal and soundscape recordings.
+
 ![recordings_admin](https://github.com/ecomontec/ecoSound-web/blob/master/docs/images/recordings_admin.png "Recordings administrative interface")
 
 ## Spectrogram player
@@ -89,6 +92,28 @@ Different sound types appear depending on the chosen taxon.
 If the user has reviewing privileges (or is an administrator or project manager), the right pane of the tag window will appear, which allows to confirm, revise, or mark tags as uncertain or for deletion. The user and action are logged in a list. Multiple review actions are allowed per user. Tags that have not yet been reviewed appear with dashed borders.
 
 Tags data can be downloaded as a CSV from the user's admin interface.
+
+### Reference call
+If the recording or parts of a soundscape recording is a reference call, the corresponding box can be checked, and the number of individuals, call type, subtype, and species be indicated. (Note that focal recordings have to be uploaded to the respective collection before, see “Uploading recordings” above). The recording is inserted into the database (for creating the MP3 preview and spectrogram) by clicking the "save" button. Reference calls will appear in the corresponding collection after some processing time elapsed. In the future, we aim to implement search queries for assembling reference collections dynamically.
+
+An animal call type is often described with an “Onomatopoeia”, a creation of a word that resembles or imitates the sound (e.g., like “cuckoo”, “squeak”,”hiss”). This is often very subjective and people tend to create new onomatopoeia for existing or already described sounds. In order to avoid never-ending lists of onomatopeias, we prefer the usage of call types describing the behavior or ecology of the species. The call type categories differ among taxa.
+ 
+The available call types of the Primata collection are shown in the table below.
+| Call type                 | Short description                                                                                                                                                                      |
+|---------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Advertisement - mating    | A call associated with mating activities, should be temporarily close to a mating event                                                                                                |
+| Advertisement – territory | A call emitted for territorial defense and advertisement                                                                                                                               |
+| Affiliative               | A call emitted during an affiliative interaction                                                                                                                                       |
+| Agonistic                 | A call emitted during an agonistic interaction                                                                                                                                         |
+|  Alarm                    | A call emitted in alarm context, in response to a predator or disturbance                                                                                                              |
+| Begging                   | A call emitted by an infant towards its mother for food or care                                                                                                                        |
+|  Contact                  | A call emitted between group members to establish contact                                                                                                                              |
+|  Feeding                  | A call emitted in the context of feeding                                                                                                                                               |
+| Foraging                  | A call emitted during foraging                                                                                                                                                         |
+| Searching                 | A call emitted during searching (other than foraging)                                                                                                                                  |
+| Social                    | A call emitted in the context of a social interaction (e.g. if affiliative or agonsistic is not known)                                                                                 |
+| Song                      | A call series of repetitive vocal elements. Often exchanged between individuals, and neighboring groups. In practice, this migth be often a duet and involve two or more individuals.  |
+
 
 ### Call distance estimation
 Call distance must be filled only after hearing an unfiltered (frequency-wise) version of the call. Otherwise, filtered audio sounds too unnatural so that the distance estimation could be biased. Distance estimation works only by clicking the distance estimation button (horn icon) after the tag is created. This zooms in to the first 30 s of the tag and plays it back over the entire frequency range. In parallel, users should listen to the recording's corresponding sound transmission recording to gauge their own hearing to the location's and microphones' specific sound transmission.
