@@ -73,7 +73,8 @@ Any part of the spectrogram can be selected. The coordinates of the selection ar
 Several alpha acoustic indices (courtesy of [scikit-maad](https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/2041-210X.13711)) can be selected to analyse any recording or recording part. Indices can be saved, accessed, and exported from the admin interface.
 
 ### Tags (Annotation)
-Tags appear as boxes overlaid on the spectrogram. Tags can be hidden and displayed using the hide tags button (eye icon) left of the main spectrogram. Only the user's own tags can be seen, but other users can be given viewing privileges to see other user's tags by administrators or project managers.
+Tags appear as boxes overlaid on the spectrogram. Tags can be hidden and displayed using the hide tags button (eye icon) left of the main spectrogram. Only the user's own tags can be seen, but other users can be given viewing privileges to see other user's tags by administrators or project managers. Tags data can be downloaded as a CSV from the user's admin interface.
+
 Three actions appear after clicking tags:
 1. edit tag: opens the tag window
 2. zoom tag: zooms into the audio within the tag
@@ -83,42 +84,68 @@ Any spectrogram selection can be used to create a tag by clicking on the tag but
 
 ![tag_window](https://github.com/ecomontec/ecoSound-web/blob/master/docs/images/tag_window.png "Tag window")
 
-In the phonies box, any phony (bio-, anthropo-, geo-, unknown) can be selected. As there is no standard classification for sound types yet, sound type input is optional and can be customised. Phony and sound type selections are remembered for the next tag. The species box only appears for biophony tags, you can start typing in the English or Latin name of the animal and choose the corresponding matches from the list of animals that you have uploaded in your ecoSound-web installation. Xeno-Canto and Google images links can be clicked to ascertain identities. Our live instance includes bats, birds, mammals from the IUCN Red List taxonomy.
+#### Sound classification
+In the phonies box, any phony (bio-, anthropo-, geo-, unknown) can be selected. As there is no standard classification for sound types yet, sound type input is optional and can be customised. Phony and sound type selections are remembered for the next tag. The species box only appears for biophony tags. You can start typing in the English or Latin name of the animal and choose the corresponding matches from the list of animals that you have uploaded in your ecoSound-web installation. Xeno-Canto and Google images links can be clicked to ascertain identities. Our live instance includes bats, birds, and mammals from the IUCN Red List taxonomy. If you are unsure of the ID, check the box “uncertain”. Species identities can be checked by clicking the Google Images link or the Xeno-Canto link.
 
-If you are unsure of the ID, check the box “uncertain”. Species identities can be checked by clicking the Google Images link or the Xeno-Canto link. The frequency and time boxes are automatically filled based on your selection, but the values can be edited manually too after tag creation. During tag creation, the call distance box is greyed out and the value only appears after using the dedicated call estimation function to estimate distances after a standardised playback. The number of individuals is 1 by default but can be changed to any integer value. The call type can be chosen, and comments can be input. The tag window shows the creator and creation time of the tag. A shareable link can be created for each tag by clicking the green sharing icon.
+#### Other fields
+The frequency and time boxes are automatically filled based on your selection, but the values can be edited manually too. During tag creation, the call distance box is greyed out and the value only appears after using the dedicated call estimation function to estimate distances after a standardised playback (see below). The number of individuals is 1 by default but can be changed to any non-null integer value. Comments can be input. The tag window shows the creator and creation time of the tag. A shareable link can be created for each tag by clicking the green sharing icon.
 
-Different sound types appear depending on the chosen taxon.
+#### Reference call
+If the tag contains a reference call or sound, the corresponding box can be checked. In the future, we aim to implement search queries for assembling reference collections dynamically, based on all recordings that the logged-in user has access to.
 
-If the user has reviewing privileges (or is an administrator or project manager), the right pane of the tag window will appear, which allows to confirm, revise, or mark tags as uncertain or for deletion. The user and action are logged in a list. Multiple review actions are allowed per user. Tags that have not yet been reviewed appear with dashed borders.
-
-Tags data can be downloaded as a CSV from the user's admin interface.
-
-### Reference call
-If the recording or parts of a soundscape recording is a reference call, the corresponding box can be checked, and the number of individuals, call type, subtype, and species be indicated. (Note that focal recordings have to be uploaded to the respective collection before, see “Uploading recordings” above). The recording is inserted into the database (for creating the MP3 preview and spectrogram) by clicking the "save" button. Reference calls will appear in the corresponding collection after some processing time elapsed. In the future, we aim to implement search queries for assembling reference collections dynamically.
-
-An animal call type is often described with an “Onomatopoeia”, a creation of a word that resembles or imitates the sound (e.g., like “cuckoo”, “squeak”,”hiss”). This is often very subjective and people tend to create new onomatopoeia for existing or already described sounds. In order to avoid never-ending lists of onomatopeias, we prefer the usage of call types describing the behavior or ecology of the species. The call type categories differ among taxa.
+#### Sound type
+Animal call types are often described with an “Onomatopoeia”, a word that resembles the sound itself (e.g., like “cuckoo”, “squeak”, ”hiss”). This is subjective and new onomatopoeia tend to created for already described sounds, so we prefer the usage of call types describing the behavior or ecology of the species. Call type categories differ among taxa.
  
-The available call types of the Primata collection are shown in the table below.
-| Call type                 | Short description                                                                                                                                                                      |
+Available call types for **primates**:
+| Call type                 | Description                                                                                                                                                                      |
 |---------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Advertisement - mating    | A call associated with mating activities, should be temporarily close to a mating event                                                                                                |
-| Advertisement – territory | A call emitted for territorial defense and advertisement                                                                                                                               |
-| Affiliative               | A call emitted during an affiliative interaction                                                                                                                                       |
-| Agonistic                 | A call emitted during an agonistic interaction                                                                                                                                         |
-|  Alarm                    | A call emitted in alarm context, in response to a predator or disturbance                                                                                                              |
-| Begging                   | A call emitted by an infant towards its mother for food or care                                                                                                                        |
-|  Contact                  | A call emitted between group members to establish contact                                                                                                                              |
-|  Feeding                  | A call emitted in the context of feeding                                                                                                                                               |
-| Foraging                  | A call emitted during foraging                                                                                                                                                         |
-| Searching                 | A call emitted during searching (other than foraging)                                                                                                                                  |
-| Social                    | A call emitted in the context of a social interaction (e.g. if affiliative or agonsistic is not known)                                                                                 |
-| Song                      | A call series of repetitive vocal elements. Often exchanged between individuals, and neighboring groups. In practice, this migth be often a duet and involve two or more individuals.  |
+| Advertisement – mating    | Emitted during mating interactions (should be temporarily close to a mating event)                                                                                               |
+| Advertisement – territory | Emitted for territorial defense and advertisement                                                                                                                               |
+| Affiliative               | Emitted during affiliative interaction                                                                                                                                       |
+| Agonistic                 | Emitted during agonistic interaction                                                                                                                                         |
+| Alarm                     | Emitted in alarm context (in response to a predator or disturbance)                                                                                                              |
+| Begging                   | Emitted by an infant towards its mother for food or care                                                                                                                        |
+| Contact                   | Emitted between group members to establish contact                                                                                                                              |
+| Feeding                   | Emitted in the context of feeding                                                                                                                                               |
+| Foraging                  | Emitted during foraging                                                                                                                                                         |
+| Searching                 | Emitted during searching (other than foraging)                                                                                                                                  |
+| Social                    | Emitted in the context of a social interaction (e.g. if affiliative or agonsistic is not known)                                                                                 |
+| Song                      | Call series of repetitive vocal elements. Often exchanged between individuals, and neighboring groups. (In practice, this might often be a duet and involve two or more individuals.)  |
 
+Available call types for **birds**:
+| Call type | Description|
+|-|-|
+| Song | Emitted for territorial defense or mate advertisement|
+| Call – begging | Emitted by chicks towards parents |
+| Call – contact | Emitted to establish location of members of flock |
+| Call – flight | Emitted in flight
+| Call – unspecific | Unknown function |
+| Alarm | Emitted as response to predator or other disturbance |
+| Non-vocal | For instance drumming of woodpeckers |
 
-### Call distance estimation
+Available call types for **bats**:
+| Call type | Description|
+|-|-|
+| Searching | Emitted during echolocation |
+| Feeding | Feeding buzz (for catching prey) |
+| Social | Emitted in social context, to communicate with other individuals |
+
+Available call types for **frogs**:
+| Call type | Description|
+|-|-|
+| Defense – non reproductive | Emitted for defense of diurnal retreats not used for reproduction |
+| Discouragement | Discouraging takeover attempts by other males during amplexus |
+| Acquisition/defense - reproductive | Acquisition or defense of reproductive territories |
+| Advertisement | Advertisement towards males |
+| Courtship | Emitted during courtship |
+
+#### Call distance estimation
 Call distance must be filled only after hearing an unfiltered (frequency-wise) version of the call. Otherwise, filtered audio sounds too unnatural so that the distance estimation could be biased. Distance estimation works only by clicking the distance estimation button (horn icon) after the tag is created. This zooms in to the first 30 s of the tag and plays it back over the entire frequency range. In parallel, users should listen to the recording's corresponding sound transmission recording to gauge their own hearing to the location's and microphones' specific sound transmission.
 References:
 [Darras et al. 2018](https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/2041-210X.13031)
 [Darras et al. 2016](https://www.sciencedirect.com/science/article/pii/S0006320716302452)
 
 Note that for bats, the "distance not estimable" checkbox should be checked. As long as tags have no distance data or not explicitly not estimable distance, they will stand our with an orange shading.
+
+#### Peer-review
+If the user has reviewing privileges (or is an administrator or project manager), the right pane of the tag window will appear, which allows to confirm, revise, or mark tags as uncertain or for deletion. The user and action are logged in a list. Multiple review actions are allowed per user. Tags that have not yet been reviewed appear with dashed borders.
