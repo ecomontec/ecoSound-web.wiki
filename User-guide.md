@@ -2,51 +2,51 @@
 
 In the dashboard, administrators can create projects and edit their picture, URL, short and extended descriptions. The extended description appears only on the project's page. Projects can be inactivated to remove them from the default, public overview page.
 
-![projects_admin](https://github.com/ecomontec/ecoSound-web/blob/master/docs/images/projects_admin.png "Projects administrative interface")
+![projects_admin](https://github.com/ecomontec/ecoSound-web/blob/master/docs/images/projects_admin.png "Projects dashboard")
 
 # Users
 
-Administrators and project managers can create users and edit their ORCID, email, role (user/administrator), password and status (active/inactive) as well as the color of their tags. The privileges of users for single collections can be set up here (list icon button), and users can be given privileges for managing projects to become project managers. The recordings and collections created/uploaded by users will receive an ORCID badge (if specified) linking to the public profile of the corresponding user.
+Administrators and project managers can create users and edit their ORCID, email, role (user/administrator), password and status (active/inactive) as well as the color of their tags. The privileges of users for single collections can be set up here (list icon button), and users can be given privileges for managing projects to become project managers. The recordings and collections created/uploaded by users will receive an ORCID badge (if specified) linking to the public profile of the corresponding user. Users can be inactivated to restrict their access to the website. No deletion is currently possible.
 
-![users_admin](https://github.com/ecomontec/ecoSound-web/blob/master/docs/images/users_admin.png "Users administrative interface")
+![users_admin](https://github.com/ecomontec/ecoSound-web/blob/master/docs/images/users_admin.png "Users dashboard")
 
 # Collections
 
-Administrators and project managers can create collections inside their managed projects and edit their fields (DOI, sphere, description, default view). Collections and/or their tags within can be public (accessible to non-logged in visitors) or closed (accessible to specific users). User access to collections and their tags is determined by the user privileges (see "Users"). The collection table data can be downloaded as a CSV.
+Administrators and project managers can create collections inside their managed projects and edit their fields (DOI, sphere, description, default view). Collections and/or their tags within can be public (accessible to non-logged in visitors) or closed (accessible to specific users). User access to collections and their tags is determined by the user privileges (see "Users"). The collection table data can be downloaded as a CSV, and collections can be deleted with all their contents (recordings, tags) after a security prompt.
 
-![collections_admin](https://github.com/ecomontec/ecoSound-web/blob/master/docs/images/collections_admin.png "Collections administrative interface")
+![collections_admin](https://github.com/ecomontec/ecoSound-web/blob/master/docs/images/collections_admin.png "Collections dashboard")
 
 ## Collection views
 
-Three different layouts are available to view recordings within collections.
+Three different layouts are available to view recordings within collections. Site maps displaying recording numbers are visible in every view. Recordings can be opened in the player by clicking their thumbnail or placeholder.
+
+In gallery view, recordings are arranged in a grid, displaying their sound name and the label of the logged-in user. It is possible to search for recordings using the text box, which will search across all fields:
+
+![gallery_view](https://github.com/ecomontec/ecoSound-web/blob/master/docs/images/gallery_view.png "Gallery view")
 
 In list view, recordings can be played back directly and some of their meta-data are displayed. It is possible to search for recordings using the text box, which will search across all fields:
 
 ![list_view](https://github.com/ecomontec/ecoSound-web/blob/master/docs/images/list_view.png "List view")
 
-In gallery view, recordings are arranged in a grid, displaying their sound name and the label of the logged-in user:
-
-![gallery_view](https://github.com/ecomontec/ecoSound-web/blob/master/docs/images/gallery_view.png "Gallery view")
-
 In timeline view, recordings are arranged on a timeline (on X axis) and grouped by sites (Y axis). The timeline can be zoomed and panned:
 
-![timeline_view](https://github.com/ecomontec/ecoSound-web/blob/master/docs/images/timeline_view.png "Tiemline view")
+![timeline_view](https://github.com/ecomontec/ecoSound-web/blob/master/docs/images/timeline_view.png "Timeline view")
 
-Note: Recordings can be opened in the player by clicking their thumbnail. It can take long to load large files with several hundreds of MB, even with a fast internet connection.
-A Leaflet-based map with Openstreetmaps base layer appears in all views to display the number of recordings at each sampling site.
+Note: Currently, it can take long (>1 minute) to load collections with several thousands of recordings, even with a fast internet connection.
 
 # Recordings
 
 ## Upload
 
-Administrators and project managers can upload recordings ("Upload files" button), or meta-recordings ("Meta-data" button: allows to upload a recordings CSV list) to specific collections. The date and time of a recording can be automatically extracted from the filename when in the format YYYYMMDD_HHMMSS. The recorder and microphone must be specified, and sites, DOI, Creative Commons licence, recording medium and type can be specified. All the recording fields can be edited a posteriori.
+Administrators and project managers can upload recordings ("Upload files" button), or meta-recordings ("Meta-data" button: allows to upload a recordings CSV list) to specific collections. The date and time of a recording can be automatically extracted from the filename when in the format YYYYMMDD_HHMMSS. Prefixes for the sound names can be given. Other mandatory fields are: recorder, microphone, gain. Optional fields are: site, DOI, Creative Commons licence, recording medium and type.
 
-The meta-recording or recording is inserted into the database (for recordings, the MP3 preview and PNG spectrogram are created then) after clicking the "Save" button. Recordings will appear in the corresponding collection after some processing time elapsed.
+The meta-recordings or recordings are inserted into the database (for recordings, the MP3 preview and PNG spectrogram are created then) after clicking the "Insert" button. Recordings will appear in the corresponding collection after some processing time elapsed.
 
-When the recording is a reference audio for a particular species, project administrators can upload the sound file to the respective reference collection or call library (e.g., Primata, Anura, Chiroptera) as for soundscape recordings. If you want to submit a reference call, please contact the administrator of the collection (Anura & Chiroptera: kdarras(at)gwdg.de; Primata: mmarkolf(at)chancesfornature.org).
-In a second step, the uploaded recording should be tagged to clearly assign the reference sound to a species within the spectrogram (see “Tags (Annotations)”) below. This two-step procedure allows the annotation of reference calls in focal and soundscape recordings.
+![recordings_upload_admin](https://github.com/ecomontec/ecoSound-web/blob/master/docs/images/recordings_upload_admin.png "Recordings upload form")
 
-![recordings_admin](https://github.com/ecomontec/ecoSound-web/blob/master/docs/images/recordings_admin.png "Recordings administrative interface")
+## Management
+After upload and databse insertion, all recording fields can be edited a posteriori. Multiple recordings can be selected for viewing, deletion, or analysis. Analysis options include acoustic indices (multiple selectable alpha acoustic indices from scikit-maad) and deep learning AI models (BirdNET Analyzer v2.4, batdetect2 v1.0.6). Single recordings can be exported.
+![recordings_admin](https://github.com/user-attachments/assets/f30f1085-1a73-44a3-9cff-d28c3350ffb8 "Recordings dashboard")
 
 ## Spectrogram player
 
@@ -63,12 +63,12 @@ You can return to the overview by clicking on the spectrogram thumbnail to the b
 ### Playback
 You can click the playback button to listen to the audio. For listening to ultrasound calls, the playback speed slider can be adjusted to artificially make them audible. The red cursor shows the position in the recording and can be dragged to play back from any part.
 The playback time of every user for every recording is logged to be able to derive the sampling/listening intensity for each recording.
-Continuous playback can be enabled by clicking the circular arrow below the spectrogram, which will shift the spectrogram frame automatically to enable playback until the end of the recording.
+Continuous playback can be enabled by clicking the downward black arrow next to the playback button, which will shift the spectrogram frame automatically to enable playback until the end of the recording.
 By clicking on the reading mode button to the left of the spectrogram (CD icon), several pre-defined and also custom visualisation densities can be selected to standardise spectrogram screening. Playback will be started from the start of the recording, over all frequencies, with continuous playback mode enabled.
 
 ### Analysis
-Any part of the spectrogram can be selected. The coordinates of the selection are shown inside the text boxes below the spectrogram. These values can be copied (delimited by tabs) with the clipboard button next to them and inserted directly into any spreadsheet for further analysis. The frequency at which the highest sound level is detected can also be copied to the clipboard with the peaks button.
-Several alpha acoustic indices (courtesy of [scikit-maad](https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/2041-210X.13711)) can be selected to analyse any recording or recording part. Indices can be saved, accessed, and exported from the admin interface.
+Any part of the spectrogram can be selected. The coordinates of the selection are shown inside the text boxes below the spectrogram. These values can be copied (delimited by tabs) with the clipboard button next to them and inserted directly into any spreadsheet for further analysis. The frequency at which the highest sound level is detected (FMaxE in bat call analysis) can also be copied to the clipboard with the peaks button.
+Several alpha acoustic indices (courtesy of [scikit-maad](https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/2041-210X.13711)) can be selected to analyse any recording or recording part. The entire recording can be run through BirdNET or batdetect2 CNNs to automatically detect and identify bird and UK bat vocalisations. Index analysis results can be saved, accessed, and exported from the dashboard's "Index logs" tab. CNN results are automatically saved as annotations.
 
 ### Tags (Annotation)
 Tags appear as boxes overlaid on the spectrogram. Tags can be hidden and displayed using the hide tags button (eye icon) left of the main spectrogram. Only the user's own tags can be seen, but other users can be given viewing privileges to see other user's tags by administrators or project managers. Tags data can be downloaded as a CSV from the user's admin interface.
