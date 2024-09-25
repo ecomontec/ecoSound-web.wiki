@@ -71,7 +71,7 @@ Any part of the spectrogram can be selected. The coordinates of the selection ar
 Several alpha acoustic indices (courtesy of [scikit-maad](https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/2041-210X.13711)) can be selected to analyse any recording or recording part. The entire recording can be run through BirdNET or batdetect2 CNNs to automatically detect and identify bird and UK bat vocalisations. Index analysis results can be saved, accessed, and exported from the dashboard's "Index logs" tab. CNN results are automatically saved as annotations.
 
 ### Tags (Annotation)
-Tags appear as boxes overlaid on the spectrogram. Tags can be hidden and displayed using the hide tags button (eye icon) left of the main spectrogram. Only the user's own tags can be seen, but other users can be given viewing privileges to see other user's tags by administrators or project managers. Tags data can be downloaded as a CSV from the user's admin interface.
+Tags appear as boxes overlaid on the spectrogram. Tags can be hidden and displayed using the hide tags button (eye icon) left of the main spectrogram. Only the user's own tags can be seen, but administrators or project managers can give viewing privileges to see other user's tags too. Tags data can be downloaded as a CSV from the user's admin interface.
 
 Three actions appear after clicking tags:
 1. edit tag: opens the tag window
@@ -83,7 +83,7 @@ Any spectrogram selection can be used to create a tag by clicking on the tag but
 ![tag_window](https://github.com/ecomontec/ecoSound-web/blob/master/docs/images/tag_window.png "Tag window")
 
 #### Sound classification
-In the phonies box, any phony (bio-, anthropo-, geo-, unknown) can be selected. As there is no standard classification for sound types yet, sound type input is optional and can be customised. Phony and sound type selections are remembered for the next tag. The species box only appears for biophony tags. You can start typing in the English or Latin name of the animal and choose the corresponding matches from the list of animals that you have uploaded in your ecoSound-web installation. Xeno-Canto and Google images links can be clicked to ascertain identities. Our live instance includes bats, birds, and mammals from the IUCN Red List taxonomy. If you are unsure of the ID, check the box “uncertain”. Species identities can be checked by clicking the Google Images link or the Xeno-Canto link.
+In the "phony" box (soon to be renamed), any soundscape component (bio-, anthropo-, geo-, unknown) can be selected. As there is no standard classification for sound types yet, sound type input is optional and can be customised. Phony and sound type selections are remembered for the next tag. The species box only appears for biophony tags. You can start typing in the English or Latin name of the animal and choose the corresponding matches from the list of animals that you have uploaded in your ecoSound-web installation. Xeno-Canto and Google images links can be clicked to ascertain identities. Our live instance includes bats, birds, and mammals from the IUCN Red List taxonomy. If you are unsure of the ID, check the box “uncertain”.
 
 #### Other fields
 The frequency and time boxes are automatically filled based on your selection, but the values can be edited manually too. During tag creation, the call distance box is greyed out and the value only appears after using the dedicated call estimation function to estimate distances after a standardised playback (see below). The number of individuals is 1 by default but can be changed to any non-null integer value. Comments can be input. The tag window shows the creator and creation time of the tag. A shareable link can be created for each tag by clicking the green sharing icon.
@@ -146,4 +146,4 @@ References:
 Note that for bats, the "distance not estimable" checkbox should be checked. As long as tags have no distance data or not explicitly not estimable distance, they will stand our with an orange shading.
 
 #### Peer-review
-If the user has reviewing privileges (or is an administrator or project manager), the right pane of the tag window will appear, which allows to confirm, revise, or mark tags as uncertain or for deletion. The user and action are logged in a list. Multiple review actions are allowed per user. Tags that have not yet been reviewed appear with dashed borders.
+If the user has reviewing privileges (or is an administrator or project manager), the right pane of the tag window will appear, which allows to confirm, revise, or mark tags as uncertain or for deletion. The user and action are logged in a list. Only one review is allowed per user and tag. Tags that have not yet been reviewed appear with dashed borders.
