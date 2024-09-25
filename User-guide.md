@@ -1,10 +1,8 @@
 # Projects
 
-Administrators can create projects and edit their picture, URL, short and extended descriptions. The extended description appears only on the project's page. Projects can be inactivated to remove them from the default, public overview page.
+In the dashboard, administrators can create projects and edit their picture, URL, short and extended descriptions. The extended description appears only on the project's page. Projects can be inactivated to remove them from the default, public overview page.
 
 ![projects_admin](https://github.com/ecomontec/ecoSound-web/blob/master/docs/images/projects_admin.png "Projects administrative interface")
-
-On the project page, a Leaflet-based map with Openstreetmaps base layer displays the sites entered for the corresponding project.
 
 # Users
 
