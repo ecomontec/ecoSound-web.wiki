@@ -1,1 +1,1 @@
-![logo](https://github.com/ecomontec/ecoSound-web/blob/master/docs/images/logo.svg)
+![logo](https://github.com/ecomontec/ecoSound-web/blob/master/docs/images/ecosound-web_logo_large_white_on_black.svg)
