@@ -29,11 +29,11 @@ Several libraries need to be installed in your server for BioSounds to run prope
 
 ### Web Server
 
-The recommended web server for BioSounds is Apache. You could use another web server like Nginx, but then you would need to manually configure certain rules manually. You can take a look at the [.htaccess](../src/.htaccess) file for more information in this regard.
+The recommended web server for BioSounds is Apache. You could use another web server like Nginx, but then you would need to manually configure certain rules manually. You can take a look at the [.htaccess](https://github.com/ecomontec/ecoSound-web/blob/master/src/.htaccess) file for more information in this regard.
 
-The file [000-default.conf](../src/apache/000-default.conf) has the basic necessary configuration for a virtual host. You can use it for your Apache web server.
+The file [000-default.conf](https://github.com/ecomontec/ecoSound-web/blob/master/src/apache/000-default.conf) has the basic necessary configuration for a virtual host. You can use it for your Apache web server.
 
-Once you have Apache installed, please set the app main URL value in the [config.ini](../src/config/config.ini) file under the _App URL_ section. You will need to set the _ABSOLUTE_DIR_ value under the _Directories_ section if it differs from the one in your server installation.
+Once you have Apache installed, please set the app main URL value in the [config.ini](https://github.com/ecomontec/ecoSound-web/blob/master/src/config/config.ini) file under the _App URL_ section. You will need to set the _ABSOLUTE_DIR_ value under the _Directories_ section if it differs from the one in your server installation.
 
 ### Database
 
@@ -45,15 +45,15 @@ Once MySQL is installed in your server, you can proceed with the database setup.
 
 * Create a database called _biosounds_.
 * Create a user that has read/write permissions for that database.
-* Import the database structure using the file [init.sql](../init.sql).
-* Import the database basic data using the file [data.sql](../data.sql).
-* Set the host and user credentials values in the [config.ini](../src/config/config.ini) file under the _database_ section.
+* Import the database structure using the file [init.sql](https://github.com/ecomontec/ecoSound-web/blob/master/init.sql).
+* Import the database basic data using the file [data.sql](https://github.com/ecomontec/ecoSound-web/blob/master/data.sql).
+* Set the host and user credentials values in the [config.ini](https://github.com/ecomontec/ecoSound-web/blob/master/src/config/config.ini) file under the _database_ section.
 
 ### RabbitMQ
 
 BioSounds uses [RabbitMQ](https://www.rabbitmq.com/) as queue for the sound files upload. That needs to be installed in your server as well.
 
-Once you have it configured, please create a new queue and user credentials in RabbitMQ and set the values in the [config.ini](../src/config/config.ini) file under the _queue_ section.
+Once you have it configured, please create a new queue and user credentials in RabbitMQ and set the values in the [config.ini](https://github.com/ecomontec/ecoSound-web/blob/master/src/config/config.ini) file under the _queue_ section.
 
 ### Composer
 
@@ -85,4 +85,4 @@ Once you have the server configured, you can copy the following files and folder
 
 ### Access BioSounds
 
-Go to the URL that points to the BioSounds folder in your web server. You can log in with the same admin user specified in the [README](../README.md) file.
+Go to the URL that points to the BioSounds folder in your web server. You can log in with the same admin user specified in the [README](https://github.com/ecomontec/ecoSound-web/blob/master/README.md) file.
